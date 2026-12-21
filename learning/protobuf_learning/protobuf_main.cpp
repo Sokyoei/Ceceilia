@@ -2,7 +2,7 @@
 
 #include <fmt/core.h>
 
-#include "protobuf_v2.pb.h"
+#include "learning/protobuf_learning/protobuf_v2.pb.h"  // 适配 bazel 构建结构
 
 int main(int argc, char const* argv[]) {
     GOOGLE_PROTOBUF_VERIFY_VERSION;

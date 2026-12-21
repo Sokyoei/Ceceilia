@@ -25,7 +25,7 @@ cc_library(
 )
 
 cc_library(
-    name = "include",
+    name = "Ahri",
     hdrs = [
         "include/Ahri/Ahri.cuh",
         "include/Ahri/Ahri.h",
@@ -36,10 +36,42 @@ cc_library(
         "include/Ahri/Sokyoei.cuh",
         "include/Ahri/Sokyoei.h",
         "include/Ahri/Sokyoei.hpp",
-        "include/Ceceilia.cuh",
-        "include/Ceceilia.h",
-        "include/Ceceilia.hpp",
     ],
     strip_include_prefix = "include",
     visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "Ceceilia",
+    srcs = [
+        "src/Ceceilia/utils/charconvert.c",
+    ],
+    hdrs = [
+        "include/Ceceilia.cuh",
+        "include/Ceceilia.h",
+        "include/Ceceilia.hpp",
+        "include/Ceceilia/STL/array",
+        "include/Ceceilia/STL/list",
+        "include/Ceceilia/STL/map",
+        "include/Ceceilia/STL/set",
+        "include/Ceceilia/STL/vector",
+        "include/Ceceilia/core/coroutine.hpp",
+        "include/Ceceilia/core/string.hpp",
+        "include/Ceceilia/time.h",
+        "include/Ceceilia/utils/charconvert.h",
+        "include/Ceceilia/utils/charconvert.hpp",
+        "include/Ceceilia/utils/check.hpp",
+        "include/Ceceilia/utils/console.h",
+        "include/Ceceilia/utils/error_utils.h",
+        "include/Ceceilia/utils/fmt.hpp",
+        "include/Ceceilia/utils/json.hpp",
+        "include/Ceceilia/utils/loadlibrary.hpp",
+        "include/Ceceilia/utils/logger.hpp",
+        "include/Ceceilia/utils/mqttclient.hpp",
+        "include/Ceceilia/utils/size_fmt.hpp",
+        "include/Ceceilia/version.h",
+    ],
+    strip_include_prefix = "include",
+    visibility = ["//visibility:public"],
+    deps = [":Ahri"],
 )

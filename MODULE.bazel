@@ -14,21 +14,31 @@ module(
     version = "0.0.1",
 )
 
-bazel_dep(name = "rules_cc", version = "0.2.16")
-bazel_dep(name = "bazel_skylib", version = "1.9.0")
-
-cc = use_extension("@rules_cc//cc:extensions.bzl", "cc_extensions")
-cc.toolchain()
+bazel_dep(name = "rules_cc", version = "0.2.31")
+bazel_dep(name = "bazel_skylib", version = "1.9.2")
 
 ########################################################################################################################
 # library
 ########################################################################################################################
-bazel_dep(name = "fmt", version = "12.1.0")
-bazel_dep(name = "spdlog", version = "1.16.0")
-bazel_dep(name = "googletest", version = "1.17.0")
-bazel_dep(name = "tinyxml2", version = "10.0.0")
-bazel_dep(name = "nlohmann_json", version = "3.12.0")
-bazel_dep(name = "yaml-cpp", version = "0.8.0")
-bazel_dep(name = "tomlplusplus", version = "3.4.0")
-bazel_dep(name = "protobuf", version = "33.2")
+bazel_dep(name = "fmt", version = "12.2.1")
+bazel_dep(name = "spdlog", version = "1.17.0")
+bazel_dep(name = "googletest", version = "1.17.0.bcr.2")
+bazel_dep(name = "tinyxml2", version = "11.0.0.bcr.1")
+bazel_dep(name = "nlohmann_json", version = "3.12.0.bcr.3")
+bazel_dep(name = "yaml-cpp", version = "0.9.0.bcr.1")
+bazel_dep(name = "tomlplusplus", version = "3.4.0.bcr.1")
+bazel_dep(name = "protobuf", version = "33.4")
 bazel_dep(name = "boost", version = "1.90.0.bcr.1")
+bazel_dep(name = "boost.asio", version = "1.90.0.bcr.1")
+bazel_dep(name = "boost.beast", version = "1.90.0.bcr.1")
+bazel_dep(name = "boost.pfr", version = "1.90.0.bcr.1")
+bazel_dep(name = "boost.thread", version = "1.90.0.bcr.1")
+bazel_dep(name = "boost.uuid", version = "1.90.0.bcr.1")
+
+http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
+
+http_archive(
+    name = "proxy",
+    strip_prefix = "proxy-4.1.0",
+    urls = ["https://github.com/ngcpp/proxy/archive/refs/tags/4.1.0.tar.gz"],
+)

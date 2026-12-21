@@ -1,4 +1,5 @@
 #include <fmt/core.h>
+#include <fmt/format.h>
 #include <proxy/proxy.h>
 
 #include "Ahri/Ahri.hpp"

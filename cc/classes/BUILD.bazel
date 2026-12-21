@@ -1,13 +1,27 @@
 load("@rules_cc//cc:cc_binary.bzl", "cc_binary")
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+load("@rules_cc//cc:cc_test.bzl", "cc_test")
 
 cc_binary(
     name = "classes",
     srcs = ["classes.cpp"],
+    deps = ["//:Ahri"],
 )
 
-cc_binary(
+cc_library(
+    name = "Pimpl",
+    srcs = ["Pimpl.cpp"],
+    hdrs = ["Pimpl.hpp"],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
     name = "test_Pimpl",
     srcs = ["test_Pimpl.cpp"],
+    deps = [
+        ":Pimpl",
+        "@googletest//:gtest_main",
+    ],
 )
 
 cc_binary(
@@ -18,4 +32,9 @@ cc_binary(
 cc_binary(
     name = "polymorphism_proxy",
     srcs = ["polymorphism_proxy.cpp"],
+    deps = [
+        "//:Ahri",
+        "@fmt",
+        "@proxy",
+    ],
 )

@@ -21,7 +21,10 @@ bazel clean --expunge
 # bazel 查看 JDK
 bazel info java-home
 # Visual Studio 需要安装英文语言包
+# WARN: 已弃用
 bazel sync --configure
+# bazel 检查依赖
+bazel mod deps
 ```
 
 ## FAQ

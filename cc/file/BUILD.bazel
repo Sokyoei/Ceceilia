@@ -5,8 +5,8 @@ cc_binary(
     srcs = ["json_file.cpp"],
     defines = ["CECEILIA_USE_NLOHMANN_JSON"],
     deps = [
+        "//:Ceceilia",
         "//:config",
-        "//:include",
         "@nlohmann_json//:json",
     ],
 )
@@ -14,9 +14,10 @@ cc_binary(
 cc_binary(
     name = "toml_file",
     srcs = ["toml_file.cpp"],
+    defines = ["CECEILIA_USE_TOMLPLUSPLUS"],
     deps = [
+        "//:Ceceilia",
         "//:config",
-        "//:include",
         "@tomlplusplus",
     ],
 )
@@ -24,9 +25,10 @@ cc_binary(
 cc_binary(
     name = "xml_file",
     srcs = ["xml_file.cpp"],
+    defines = ["CECEILIA_USE_TINYXML2"],
     deps = [
+        "//:Ceceilia",
         "//:config",
-        "//:include",
         "@tinyxml2",
     ],
 )
@@ -34,9 +36,10 @@ cc_binary(
 cc_binary(
     name = "yaml_file",
     srcs = ["yaml_file.cpp"],
+    defines = ["CECEILIA_USE_YAML_CPP"],
     deps = [
+        "//:Ceceilia",
         "//:config",
-        "//:include",
         "@yaml-cpp",
     ],
 )
